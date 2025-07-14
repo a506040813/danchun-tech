@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标记大小写并备注</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input, textarea, button {
+            padding: 5px;
+            margin-top: 10px;
+            width: 300px;
+        }
+        #result {
+            margin-top: 20px;
+            white-space: pre-wrap; /* 保持空白字符 */
+        }
+        .uppercase {
+            color: blue;
+        }
+        .lowercase {
+            color: red;
+        }
+        .note {
+            font-size: 0.9em;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h1>标记大小写并备注</h1>
+    <label for="text">输入文本:</label><br>
+    <textarea id="text" rows="4"></textarea><br>
+    <button onclick="markCase()">标记大小写</button>
+
+    <div id="result"></div>
+
+    <script>
+        function markCase() {
+            const text = document.getElementById('text').value;
+            let result = '';
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                if (char >= 'A' && char <= 'Z') {
+                    result += `<span class="uppercase">${char}</span><span class="note">(大写)</span>`;
+                } else if (char >= 'a' && char <= 'z') {
+                    result += `<span class="lowercase">${char}</span><span class="note">(小写)</span>`;
+                } else {
+                    result += char;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = result;
+        }
+    </script>
+</body>
+</html>
+
+
+
