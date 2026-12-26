@@ -82,7 +82,13 @@ def asset_path(name: str) -> Path:
     bundle = getattr(sys, "_MEIPASS", None)
     if bundle:
         candidates += [Path(bundle) / "danchun" / "assets" / name, Path(bundle) / "assets" / name]
-    candidates.append(Path(sys.executable).resolve().parent / "assets" / name)
+    exe_parent = Path(sys.executable).resolve().parent
+    candidates += [
+        exe_parent / "assets" / name,
+        # macOS .app: Contents/MacOS/<exe> -> Contents/Resources
+        exe_parent.parent / "Resources" / "danchun" / "assets" / name,
+        exe_parent.parent / "Resources" / "assets" / name,
+    ]
     for candidate in candidates:
         if candidate.exists():
             return candidate
