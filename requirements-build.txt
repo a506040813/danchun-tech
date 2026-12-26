@@ -1,0 +1,7 @@
+# Dependencies used to build the standalone desktop apps.
+# Versions match the tested Windows build.
+PySide6-Essentials==6.10.2
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+Pillow==13.0.0
+tomlkit==0.15.3

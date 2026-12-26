@@ -1,0 +1,22 @@
+# Python / local environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Build products
+build/
+dist/
+dist-onedir/
+*.spec
+
+# Local tests and screenshots
+scratch/*
+!scratch/.gitkeep
+debug.log
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

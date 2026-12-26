@@ -1,0 +1,113 @@
+单纯科技 v1.0.0 — 使用说明（极光玻璃紧凑版）
+================================================
+
+一、启动
+--------
+1. 将「单纯科技-v1.0.0-win64.zip」完整解压。
+2. 进入解压后的「单纯科技」文件夹，双击「单纯科技.exe」。
+3. 不要只把 exe 单独拖走：exe 旁边的 _internal 文件夹是运行库，必须保留。
+   可以在文件夹上右键 → 发送到 → 桌面快捷方式。
+4. 窗口默认尺寸约 778×635，内容区约 778×605（标题栏由 Windows 绘制），
+   可以放大；界面采用极光玻璃风格，并带有极光、星光、HUD 环、透视网格等科技元素。
+
+二、操作步骤（仅 Codex）
+------------------------
+1. 先完全退出 Codex（桌面端或终端）。
+2. 打开「单纯科技」。软件会自动检测本机运行环境：
+   Node.js、Git、npm、Codex CLI，共 4 项；全部通过时显示「4 / 4 就绪」。
+3. 填写连接信息：
+   - Base URL：填写中转站提供的 API 根地址，通常以 /v1 结尾，
+     例如 https://你的中转站/v1 。
+     也可以直接粘贴完整接口地址（/v1/chat/completions、/v1/responses、/v1/models），
+     软件会自动去掉多余的接口路径。
+   - API Key：中转站密钥。默认只显示前 3 位和后 3 位，中间用圆点隐藏，例如
+     sk-••••••••••key。点击输入框输入或替换时，以及选择、复制时，都不会显示
+     或复制中间部分（复制得到的是脱敏文本）；只有点击右侧眼睛按钮才会完整显示，
+     此时再复制才是完整 Key。保存到配置的始终是完整 API Key。
+4. 点击「一键安装并配置」：
+   - 先检测并尝试补齐缺少的运行环境；
+   - 环境就绪后读取当前 Base URL 的 /models 接口；
+   - 把返回的全部模型写入 Codex 模型目录并保存配置（保存前自动备份原配置）。
+5. 完全退出并重新打开 Codex；在 Codex 的模型选择里选择模型使用。
+
+本版本没有单独设置「默认模型」；一键安装并配置不会写入或修改 config.toml
+中的 model 字段。如果 Codex 已经选过模型，会保留它；如果没有，由 Codex
+在会话中选择模型。仍然只支持 Codex，不包含 Claude Code 功能。
+
+本版本没有「测试连接」「保存配置」「一键同步全部模型」按钮，也不会自动
+逐个调用模型做推理测试。除 Codex 之外，软件不会发起 /responses、
+/chat/completions 之类的模型调用，因此不会消耗模型 token。
+
+三、运行环境自动安装
+--------------------
+- 4 项全部就绪时显示「4 / 4 就绪」。
+- 缺少组件时，「一键安装并配置」会尝试自动安装：
+  · Node.js：从国内镜像或 nodejs.org 下载官方便携版；
+  · Git：从 Git for Windows 的 GitHub 最新版下载 MinGit；
+  · Codex CLI：通过 npm 安装到 %LOCALAPPDATA%\DanchunTech\runtime\npm-global。
+- 自动安装需要联网；首次安装可能需要几分钟。失败时会如实提示，不会假装成功。
+- 下载软件包只消耗网络流量，不消耗模型 token。
+- 点「重新检测」可以刷新运行环境状态。
+
+四、文件位置
+------------
+- Codex 配置：      %USERPROFILE%\.codex\config.toml
+- 模型目录：        %USERPROFILE%\.codex\danchun-model-catalog.json
+- 自动备份：        %USERPROFILE%\.codex\backups\danchun\
+- 应用状态：        %APPDATA%\DanchunTech\state.json   （不保存 API Key）
+- 运行日志：        %APPDATA%\DanchunTech\logs\app.log
+- 自动安装的运行库：%LOCALAPPDATA%\DanchunTech\runtime\
+
+五、恢复出厂设置
+----------------
+- 右上角「恢复出厂设置」按钮使用醒目的红色警示样式。
+- 会先自动备份，然后：
+  · 把 Codex 的 config.toml 清空为默认配置；
+  · 删除本工具写入的 danchun-model-catalog.json；
+  · 删除本工具的 state.json（界面中的地址、密钥随之清空）；
+  · 清除用户级的 OPENAI_API_KEY、OPENAI_BASE_URL、OPENAI_API_BASE、OPENAI_MODEL 环境变量
+    （原值会先备份到备份目录的 environment.json）。
+- 不会卸载 Node.js、npm、Git、Codex CLI；
+- 不会删除聊天记录、登录凭据（auth.json / sessions 等保持不动）。
+- 会有单独的确认窗口，点击「确定」才会执行，点「取消」不做任何修改。
+- 恢复前请先完全退出 Codex 和 CC Switch。备份位置会在完成提示里显示。
+- 恢复成功后会弹出「恢复完成」窗口，正文为：
+    已恢复 Codex 默认配置，并清除用户级 API 环境变量。
+    恢复前配置备份：
+    <备份的 config.toml 文件路径>
+    请完全退出并重新打开 Codex。
+
+六、一键安装提示
+----------------
+点击「一键安装并配置」后，按钮会显示「安装中…」，底部状态文字会显示进度。
+安装并写入配置完成后，会弹出窗口标题「一键安装成功」，正文为：
+  请完全退出 ChatGPT 并重新打开桌面应用。
+  可选择 ChatGPT 新建聊天进行验证。
+成功窗口的详细文字会显示运行环境、已读取并导入的模型数量、配置和备份路径。
+
+七、兼容范围与注意事项
+----------------------
+- 本软件仅做 Codex 配置，不包含 Claude Code 功能。
+- Codex 使用 OpenAI Responses API（config 中写入 wire_api = "responses"）。
+  中转站需要兼容 /responses 接口；只支持 Chat Completions 的中转站可能无法直接用于 Codex。
+- 模型列表来自中转站的 /models 接口，接口返回多少就导入多少，不按厂商过滤。
+  列表里可能出现中转站实际不可用的模型（例如返回 model_not_found）。
+  本版本不做自动逐个测试，避免消耗 token；遇到不可用模型时，直接在 Codex 里
+  换用其他模型即可。
+- API Key 会明文保存在本机 Codex 配置和自动备份中（Codex 需要读取），
+  软件只会把它发送到你填写的 Base URL。请保管好本机配置和备份。
+- 本软件与 OpenClawPlan 等工具都会写同一个 config.toml，不要同时保存配置。
+  本软件每次保存前都会自动备份原配置，恢复出厂设置也会备份。
+
+八、已验证内容（开发测试）
+--------------------------
+- 在隔离的临时 Codex 目录中，用本地模拟中转站完成：
+  一键安装并读取全部模型 → 写入 config.toml 与模型目录 → 恢复出厂设置。
+- 已验证：安装流程不会发送 /responses 推理请求；/models 返回的全部模型都会导入。
+- 已验证：不设置默认模型；config 中原有的 model 值保持不变，不会主动改写。
+- 已验证：API Key 在未点击眼睛按钮时，聚焦、选择或复制都只显示/复制前 3 位
+  和后 3 位；点击眼睛后才显示并复制完整 Key；保存到配置的仍是完整 API Key。
+- 用本机真实 Codex CLI 0.180.0 读取生成的 config.toml 与 model_catalog_json，
+  验证了授权、模型名和流式响应处理；未写入 model 时 Codex CLI 也可以正常调用。
+  （这是 Codex CLI 自己发起的调用，不是软件按钮触发的。）
+- 全部自动化测试 32 项通过。

@@ -1,0 +1,68 @@
+name: Build macOS app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+
+      - name: Run backend tests
+        run: python -m unittest tests.test_backend -v
+
+      - name: Build the app bundle
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "13.0"
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed \
+            --name "单纯科技" \
+            --icon "danchun/assets/icon.icns" \
+            --add-data "danchun/assets:danchun/assets" \
+            --osx-bundle-identifier "tech.danchun.codexconfig" \
+            --distpath dist --workpath build --specpath build \
+            run_app.py
+          test -d "dist/单纯科技.app"
+
+      - name: Package the app
+        run: |
+          cd dist
+          ditto -c -k --keepParent "单纯科技.app" "danchun-tech-macOS-${{ matrix.arch }}.zip"
+          shasum -a 256 "danchun-tech-macOS-${{ matrix.arch }}.zip" > "SHA256-${{ matrix.arch }}.txt"
+          ls -lh "danchun-tech-macOS-${{ matrix.arch }}.zip"
+
+      - name: Upload the macOS app
+        uses: actions/upload-artifact@v4
+        with:
+          name: danchun-tech-macos-${{ matrix.arch }}
+          path: |
+            dist/danchun-tech-macOS-${{ matrix.arch }}.zip
+            dist/SHA256-${{ matrix.arch }}.txt
+          if-no-files-found: error
