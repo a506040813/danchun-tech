@@ -35,13 +35,15 @@ macOS 上「一键安装并配置」会：
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-build.txt
+ROOT="$PWD"
+ASSETS="$ROOT/danchun/assets"
 python -m PyInstaller --noconfirm --clean --windowed \
   --name "单纯科技" \
-  --icon "danchun/assets/icon.icns" \
-  --add-data "danchun/assets:danchun/assets" \
+  --icon "$ASSETS/icon.icns" \
+  --add-data "$ASSETS:danchun/assets" \
   --osx-bundle-identifier "tech.danchun.codexconfig" \
-  --distpath dist --workpath build --specpath build \
-  run_app.py
+  --distpath "$ROOT/dist" --workpath "$ROOT/build/work" --specpath "$ROOT/build" \
+  "$ROOT/run_app.py"
 ditto -c -k --keepParent "dist/单纯科技.app" "dist/单纯科技-macOS.zip"
 ```
 
